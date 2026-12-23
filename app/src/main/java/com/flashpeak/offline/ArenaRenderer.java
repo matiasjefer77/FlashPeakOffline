@@ -66,7 +66,28 @@ public class ArenaRenderer implements GLSurfaceView.Renderer {
         GLES20.glUseProgram(prog);
         GLES20.glEnableVertexAttribArray(aPos);
         GLES20.glVertexAttribPointer(aPos, 3, GLES20.GL_FLOAT, false, 0, cubeBuf);
-        for (int k = 0; k  0f ? 0.34f : Math.abs((float) Math.cos(ph[i])) * 0.07f * amp, pz[i]);
+        for (int k = 0; k != 11; k++) box(0f, -0.1f, -20f + k * 4f, HW * 2f, 0.2f, 4f, 0.12f, (k & 1) == 0 ? 0.54f : 0.45f, 0.22f);
+        box(0f, 0.01f, 0f, HW * 2f, 0.02f, 0.16f, 0.96f, 0.96f, 0.96f);
+        for (int c = 0; c != 20; c++) box((float) Math.cos(c * Math.PI / 10.0) * 3.8f, 0.01f, (float) Math.sin(c * Math.PI / 10.0) * 3.8f, 0.65f, 0.02f, 0.22f, 0.96f, 0.96f, 0.96f);
+        for (int s = -1; s != 3; s += 2) {
+            float zE = s * HL, zP = s * (HL - 6.5f);
+            box(0f, 0.01f, zP, 14.4f, 0.02f, 0.16f, 0.96f, 0.96f, 0.96f);
+            box(-7.2f, 0.01f, (zE + zP) * 0.5f, 0.16f, 0.02f, 6.5f, 0.96f, 0.96f, 0.96f);
+            box(7.2f, 0.01f, (zE + zP) * 0.5f, 0.16f, 0.02f, 6.5f, 0.96f, 0.96f, 0.96f);
+            box(0f, 1.4f, zE, GW * 2f, 2.8f, 0.28f, 0.93f, 0.94f, 0.98f);
+        }
+        for (int i = 0; i != 6; i++) drawChar(i);
+        box(bx, 0.02f, bz, 0.58f, 0.02f, 0.58f, 0.05f, 0.16f, 0.08f);
+        box(bx, by, bz, 0.54f, 0.54f, 0.54f, 0.99f, 0.99f, 0.99f);
+        box(bx, by, bz, 0.58f, 0.20f, 0.20f, 0.10f, 0.10f, 0.14f);
+        GLES20.glDisableVertexAttribArray(aPos);
+    }
+
+    private void drawChar(int i) {
+        boolean bT = (i == 0 || i == 1 || i == 2);
+        float amp = Math.min(1f, spd[i] / 9f), sw = (float) Math.sin(ph[i]) * 0.27f * amp;
+        Matrix.setIdentityM(base, 0);
+        Matrix.translateM(base, 0, px[i], slide[i] > 0f ? 0.34f : Math.abs((float) Math.cos(ph[i])) * 0.07f * amp, pz[i]);
         Matrix.rotateM(base, 0, (float) Math.toDegrees(Math.atan2(fx[i], fz[i])), 0f, 1f, 0f);
         Matrix.rotateM(base, 0, slide[i] > 0f ? -68f : 11f * amp, 1f, 0f, 0f);
         part(0f, 1.72f, 0f, 0.40f, 0.40f, 0.40f, 0.96f, 0.80f, 0.66f);
@@ -77,7 +98,8 @@ public class ArenaRenderer implements GLSurfaceView.Renderer {
         part(-0.16f, 0.42f, sw, 0.21f, 0.82f, 0.21f, 0.12f, 0.16f, 0.25f);
         part(0.16f, 0.42f, -sw, 0.21f, 0.82f, 0.21f, 0.12f, 0.16f, 0.25f);
     }
-    private void step(float dt) {
+
+private void step(float dt) {
         if ((matchSec -= dt) <= 0f) { matchSec = 180f; sB = 0; sR = 0; kickoff(); }
         int sec = Math.max(0, (int) Math.ceil(matchSec));
         if (sec != lastSec && hud != null) { lastSec = sec; hud.onHud(sB, sR, sec); }
